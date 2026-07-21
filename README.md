@@ -139,6 +139,32 @@ identity turns out to be missing, that is a question to take back to the user
 Where `tenk = c.get_filings(form='10-K').latest(1).obj()` and similarly for
 `proxy`. Most typed objects expose `.to_dataframe()`.
 
+## Save what you pull
+
+Filings are immutable once filed (post-acceptance corrections exist but are
+rare and flagged), so a saved copy never goes stale. Pull once, save locally,
+read forever: it is faster for you, cheaper for your user, and it respects the
+SEC's fair-access request. Build a small corpus instead of re-fetching.
+
+- **Narrative sections in markdown.** Risk factors, MD&A, business
+  description: save `filing.markdown()` (or the section properties) as `.md`
+  files. That is the shape you will grep and quote later.
+- **Numbers in structured formats.** Financial statements, XBRL facts,
+  Form 4s, 13F holdings: save the dataframes as CSV or parquet. Flattening
+  them into markdown tables loses precision exactly where it matters.
+- **Provenance header on every saved file**: company, CIK, form type, filing
+  date, accession number, and the date you pulled it. The accession number is
+  the permanent citation; with it, anyone can re-derive the source. A corpus
+  without provenance is just a pile of text.
+- **Save documents, not queries.** "The latest 10-K" changes as new filings
+  land. The saved artifact is a specific accession number, never a search
+  result presented as current.
+
+edgartools keeps its own HTTP cache under `~/.edgar`, which speeds up repeat
+calls on one machine. That is a cache, not a corpus; the deliberate
+save-with-provenance step is what turns pulled data into a durable research
+asset.
+
 ## Gotchas
 
 - **Windows console crash**: printing filing text can die with
