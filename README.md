@@ -151,7 +151,7 @@ SEC's fair-access request. Build a small corpus instead of re-fetching.
   files. That is the shape you will grep and quote later.
 - **Numbers in structured formats.** Financial statements, XBRL facts,
   Form 4s, 13F holdings: save the dataframes as CSV or parquet. Flattening
-  them into markdown tables loses precision exactly where it matters.
+  them into markdown tables loses precision.
 - **Provenance header on every saved file**: company, CIK, form type, filing
   date, accession number, and the date you pulled it. The accession number is
   the permanent citation; with it, anyone can re-derive the source. A corpus
